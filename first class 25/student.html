@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Result Checker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-gradient-to-br from-blue-100 to-blue-300 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
+      
+      <h1 class="text-2xl font-bold text-center text-blue-600 mb-6">
+        Result Checker
+      </h1>
+
+      <div class="space-y-4">
+        <input 
+          type="text" 
+          id="textInput" 
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" 
+          placeholder="Enter your name"
+        />
+
+        <input 
+          type="number" 
+          id="scoreInput" 
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" 
+          placeholder="Enter your score"
+        />
+
+        <button 
+          id="btn" 
+          class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition duration-300"
+        >
+          Submit
+        </button>
+      </div>
+
+      <p id="output" class="mt-6 text-center font-medium"></p>
+    </div>
+
+    <script>
+      let btn = document.getElementById("btn")
+      let output = document.getElementById("output")
+
+      const student = {
+        name: "",
+        score: 0,
+      }
+
+      btn.addEventListener("click", () => {
+        student.name = document.getElementById("textInput").value
+        student.score = document.getElementById("scoreInput").value
+
+        if (student.score >= 50) {
+          output.textContent = `${student.name}, you PASSED with a score of ${student.score}!`
+          output.className = "mt-6 text-center font-medium text-green-600"
+        } else {
+          output.textContent = `${student.name}, you FAILED with a score of ${student.score}.`
+          output.className = "mt-6 text-center font-medium text-red-600"
+        }
+      })
+    </script>
+  </body>
+</html>
